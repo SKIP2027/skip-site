@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ja" data-lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>メンバー紹介 — SKIP | Stanford × Keio</title>
+<meta name="description" content="SKIPを企画・運営している慶應義塾大学の学生メンバーを紹介します。">
+<meta name="theme-color" content="#0c1430">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script>
+  (function () {
+    var l = null;
+    try { l = localStorage.getItem('skip-lang'); } catch (e) {}
+    if (!l) l = /^ja/i.test(navigator.language || '') ? 'ja' : 'en';
+    document.documentElement.dataset.lang = l;
+    document.documentElement.lang = l;
+  })();
+</script>
+</head>
+<body data-page="team">
+<a class="skip-link" href="#members"><span class="ja">本文へ移動</span><span class="en">Skip to content</span></a>
+
+<main class="page">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow light">SKIP 2026</p>
+      <h1 class="ja">メンバー紹介</h1>
+      <h1 class="en">Meet the team</h1>
+      <p class="page-lede ja">SKIPは、慶應義塾大学 国際関係会（I.I.R.）の学生が企画・運営しています。ハッシュタグを押すと、同じタグのメンバーを探せます。</p>
+      <p class="page-lede en">SKIP is planned and run by students of the International Relations Association (I.I.R.) at Keio University. Tap a hashtag to find others who share it.</p>
+    </div>
+  </section>
+
+  <section class="members" id="members">
+    <div class="wrap">
+      <div class="filter" id="filter" hidden>
+        <p><b id="filterTag"></b> <span id="filterCount"></span></p>
+        <button type="button" id="filterClear"><span class="ja">解除する</span><span class="en">Clear</span></button>
+      </div>
+      <ul class="member-grid" id="grid"></ul>
+    </div>
+  </section>
+</main>
+
+<script src="js/chrome.js"></script>
+<script src="js/members.js"></script>
+<script src="js/team.js"></script>
+</body>
+</html>
