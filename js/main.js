@@ -13,7 +13,7 @@
 
   /* ───────── hero: the logo, embroidered ───────── */
   const cloth = $('#cloth');
-  const hero = new Stitcher(cloth, { cloth: { base: '#0c1430', glow: 0.09, edge: 0.55 } });
+  const hero = new Stitcher(cloth, { cloth: { base: '#0c1430', glow: 0.06, edge: 0.45 } });
   let logoDone = false;
   let logoRun = 0;
 
@@ -21,7 +21,7 @@
   function logoShapes() {
     const w = hero.w;
     const copyTop = $('.hero-copy .eyebrow').getBoundingClientRect().top - cloth.getBoundingClientRect().top;
-    const navH = 60;
+    const navH = ($('#nav') && $('#nav').offsetHeight) || 64;
     const zoneTop = navH + 18, zoneH = Math.max(80, copyTop - zoneTop - 18);
     let LW = Math.min(w * 0.86, 900);
     if (LW * (200 / 900) > zoneH) LW = zoneH * (900 / 200);
@@ -161,6 +161,7 @@
     sewKanji(i, instant);
   }
   waButtons.forEach((b, i) => b.addEventListener('click', () => {
+    if (reduced) { setWa(i, true); return; } // no pinned runway: just switch
     const sec = $('#wa');
     const span = sec.offsetHeight - window.innerHeight;
     window.scrollTo({ top: sec.offsetTop + span * ((i + 0.5) / KANJI.length), behavior: reduced ? 'auto' : 'smooth' });
@@ -187,7 +188,12 @@
   });
 
   /* ───────── schedule rail ───────── */
-  const C = { cer: '#f1e9d8', food: '#e0576a', trad: '#e0ad43', trip: '#5fbf8a', host: '#8fb4ee', comp: '#e9a3b0' };
+  // category dots on light cards
+  const C = { cer: '#0c1430', food: '#b3283a', trad: '#b8862a', trip: '#2f8a55', host: '#2a5fc0', comp: '#a8477a' };
+  const CAT = {
+    '#0c1430': ['Ceremony', '式典'], '#b3283a': ['Food', '食'], '#b8862a': ['Tradition', '伝統'],
+    '#2f8a55': ['Trip', '旅'], '#2a5fc0': ['Host family', 'ホスト'], '#a8477a': ['Company', '企業'],
+  };
   const DAYS = [
     ['Aug 30 · Sun', 'Welcome Ceremony', 'ウェルカムセレモニー', 'Meet your host family, Keio students and alumni.', 'ホストファミリー、慶應生、卒業生が集まります。', C.cer],
     ['Aug 31 · Mon', 'Food Culture', '食文化', 'Japan, starting from the table.', '食をテーマにした一日です。', C.food],
@@ -207,8 +213,8 @@
   const rail = $('#rail');
   rail.innerHTML = DAYS.map((d, i) => `
     <article class="day" style="--c:${d[5]}">
+      <div class="day-top"><span>${d[0]}</span><span class="day-cat"><span class="en">${CAT[d[5]][0]}</span><span class="ja">${CAT[d[5]][1]}</span></span></div>
       <p class="day-n">${String(i + 1).padStart(2, '0')}</p>
-      <p class="day-date">${d[0]}</p>
       <h3><span class="en">${d[1]}</span><span class="ja">${d[2]}</span></h3>
       <p><span class="en">${d[3]}</span><span class="ja">${d[4]}</span></p>
     </article>`).join('');
@@ -217,8 +223,15 @@
   const railProgress = () => {
     const max = rail.scrollWidth - rail.clientWidth;
     railBar.style.transform = `scaleX(${clamp(max > 0 ? rail.scrollLeft / max : 1, 0.06, 1)})`;
+    const [prev, next] = $$('.rail-arrows button');
+    if (prev) { prev.disabled = rail.scrollLeft < 2; next.disabled = rail.scrollLeft > max - 2; }
   };
   rail.addEventListener('scroll', railProgress, { passive: true });
+  $$('.rail-arrows button').forEach((b) => b.addEventListener('click', () => {
+    const card = rail.querySelector('.day');
+    const stepW = card ? card.offsetWidth + 16 : 296;
+    rail.scrollBy({ left: Number(b.dataset.dir) * stepW * 2, behavior: reduced ? 'auto' : 'smooth' });
+  }));
 
   // mouse drag: 1:1 while held, then carry the release velocity forward
   (function dragRail() {
@@ -267,16 +280,6 @@
       .map((m) => `<img src="assets/members/${m.photo}" alt="" loading="lazy" width="576" height="720">`).join('');
   }
 
-  /* ───────── photographs unveil once ───────── */
-  if ('IntersectionObserver' in window && !reduced) {
-    const io = new IntersectionObserver((entries) => {
-      for (const en of entries) if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
-    }, { rootMargin: '0px 0px -12% 0px' });
-    $$('[data-reveal]').forEach((el) => io.observe(el));
-  } else {
-    $$('[data-reveal]').forEach((el) => el.classList.add('in'));
-  }
-
   /* ───────── nav: mark where you are ───────── */
   const navLinks = $$('.nav-links a');
   const spots = navLinks.map((a) => { const h = a.getAttribute('href'); return h.charAt(0) === '#' ? $(h) : null; });
@@ -285,6 +288,7 @@
   const pins = { manifesto: $('#philosophy'), history: $('#history'), opener: $('#unveiled'), wa: $('#wa') };
   const track = $('#track'), thread = $('#thread'), eras = $$('.era');
   const openerPhoto = $('#openerPhoto'), openerCopy = $('#openerCopy');
+  const phone = window.matchMedia('(max-width: 767px)');
   let vh = window.innerHeight, vw = window.innerWidth;
   let trackMax = 0, eraLeft = [], trackW = 1;
 
@@ -311,9 +315,9 @@
       words.forEach((w, i) => w.classList.toggle('on', i < lit));
     }
 
-    // history: the track slides sideways, the gold thread follows
+    // history: the track slides sideways, the thread follows (desktop only)
     s = prog(pins.history);
-    if (s.near) {
+    if (s.near && !reduced && !phone.matches) {
       const shift = s.p * trackMax;
       track.style.transform = `translate3d(${-shift}px,0,0)`;
       const reach = shift + vw * 0.72;
@@ -334,12 +338,20 @@
 
     // wa
     s = prog(pins.wa);
-    if (s.near) setWa(Math.min(KANJI.length - 1, Math.floor(s.p * KANJI.length)), reduced);
+    if (s.near && !reduced) setWa(Math.min(KANJI.length - 1, Math.floor(s.p * KANJI.length)), reduced);
 
     // nav
     let here = -1;
-    spots.forEach((el, i) => { if (el && el.getBoundingClientRect().top < vh * 0.5) here = i; });
-    navLinks.forEach((a, i) => { if (spots[i]) a.classList.toggle('is-here', i === here); });
+    spots.forEach((el, i) => {
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      if (r.top < vh * 0.5 && r.bottom > vh * 0.5) here = i;
+    });
+    navLinks.forEach((a, i) => {
+      if (!spots[i]) return;
+      a.classList.toggle('is-here', i === here);
+      if (i === here) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+    });
   }
   window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 
@@ -376,6 +388,7 @@
   Promise.race([kanjiFont, wait(2500)]).catch(() => {}).then(() => {
     wa.measure();
     waReady = true;
+    if (reduced) setWa(0, true);
     onScroll();
   });
   window.addEventListener('load', () => { layout(); onScroll(); });

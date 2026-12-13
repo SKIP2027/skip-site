@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="ja" data-lang="ja">
+<html lang="ja" data-lang="ja" data-title-en="Team — SKIP | Stanford × Keio">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>メンバー紹介 — SKIP | Stanford × Keio</title>
 <meta name="description" content="SKIPを企画・運営している慶應義塾大学の学生メンバーを紹介します。">
-<meta name="theme-color" content="#0c1430">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200;300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <script>
   (function () {
@@ -27,19 +27,20 @@
 <main class="page">
   <section class="page-head">
     <div class="wrap">
-      <p class="eyebrow light">SKIP 2026</p>
-      <h1 class="ja">メンバー紹介</h1>
-      <h1 class="en">Meet the team</h1>
+      <p class="eyebrow">SKIP 2026</p>
+      <h1 class="ph-title">Team</h1>
+      <p class="ph-sub">メンバー紹介</p>
       <p class="page-lede ja">SKIPは、慶應義塾大学 国際関係会（I.I.R.）の学生が企画・運営しています。ハッシュタグを押すと、同じタグのメンバーを探せます。</p>
       <p class="page-lede en">SKIP is planned and run by students of the International Relations Association (I.I.R.) at Keio University. Tap a hashtag to find others who share it.</p>
+      <p class="ph-meta" id="teamMeta"></p>
     </div>
   </section>
 
   <section class="members" id="members">
     <div class="wrap">
-      <div class="filter" id="filter" hidden>
-        <p><b id="filterTag"></b> <span id="filterCount"></span></p>
-        <button type="button" id="filterClear"><span class="ja">解除する</span><span class="en">Clear</span></button>
+      <div class="filter" id="filter" aria-hidden="true">
+        <p aria-live="polite"><b id="filterTag"></b> <span id="filterCount"></span></p>
+        <button type="button" id="filterClear" aria-label="Clear filter / 絞り込みを解除">×</button>
       </div>
       <ul class="member-grid" id="grid"></ul>
     </div>
