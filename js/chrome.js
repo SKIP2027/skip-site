@@ -89,7 +89,7 @@
         <a href="https://note.com/skipkeio" target="_blank" rel="noopener">note</a>
       </div>
     </div>
-    <div class="wrap foot-base"><p>© SKIP, Keio I.I.R.</p></div>`;
+    <div class="wrap foot-base"><p>© SKIP, Keio I.I.R.</p><p><a href="privacy.html"${page === 'privacy' ? ' aria-current="page"' : ''}>${t('プライバシーポリシー', 'Privacy policy')}</a></p></div>`;
 
   document.body.prepend(header, menu);
   document.body.append(footer);

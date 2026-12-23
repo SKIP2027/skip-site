@@ -164,6 +164,11 @@ html[data-lang="en"] .creed-text { font-weight: 700; line-height: 1.26; letter-s
 .roll > span { display: flex; flex-direction: column; transition: transform 1.3s cubic-bezier(.2, .8, .2, 1) calc(var(--i) * 90ms); }
 .roll b { font-weight: inherit; height: 1em; line-height: 1em; }
 .rolled .roll > span { transform: translateY(calc(var(--n) * -1em)); }
+.tally { position: relative; width: fit-content; margin: clamp(34px, 4vw, 56px) auto 0; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 18px; text-align: center; font: 700 clamp(16px, 1.5vw, 20px)/1.6 var(--latin); }
+.tally[hidden] { display: none; }
+.tally strong { font: 800 clamp(56px, 7vw, 100px)/1 var(--latin); letter-spacing: -.04em; color: var(--red); }
+.tally .unit { font-size: .36em; letter-spacing: 0; margin-left: .15em; }
+.tally .years { font-weight: 500; font-size: 15px; color: var(--soft); }
 .pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: clamp(70px, 8vw, 110px); }
 .pillar { border-radius: var(--r); overflow: hidden; display: flex; flex-direction: column; }
 .pillar:nth-child(2) { margin-top: 72px; margin-bottom: -72px; }
@@ -310,7 +315,7 @@ html[data-lang="en"] .foot h3 { letter-spacing: 0; }
 .foot .brand-word { font-size: 52px; }
 .foot .brand-word i { color: #e0576a; }
 .foot .brand-mark { width: 104px; height: 42px; }
-.foot-base { margin-top: 48px; font-size: 14px; }
+.foot-base { margin-top: 48px; font-size: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 28px; }
 
 /* ── inner pages ── */
 .top { overflow: hidden; }
@@ -369,6 +374,18 @@ html[data-lang="en"] .member h2 { letter-spacing: -.01em; }
 #filterTag { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.5; }
 .filter-in button { flex: none; background: #fff; color: var(--navy); font-weight: 700; border-radius: 99px; padding: 12px 18px; white-space: nowrap; }
 
+/* ── privacy ── */
+.policy { padding-block: clamp(60px, 7vw, 100px) clamp(80px, 10vw, 140px); }
+.policy section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 12px clamp(28px, 5vw, 70px); padding-block: 34px; border-top: 2px dashed #c9cfde; }
+.policy section:first-child { border-top: 0; padding-top: 0; }
+.policy h2 { font-size: clamp(20px, 1.9vw, 25px); line-height: 1.5; letter-spacing: 0; }
+.policy p, .policy li { font-size: 16px; line-height: 1.95; max-width: 720px; }
+.policy p + p, .policy p + ul { margin-top: 14px; }
+.policy ul { padding-left: 1.2em; }
+.policy ul li { list-style: disc; }
+.policy li::marker { color: var(--red); }
+.policy a { text-decoration: underline; text-underline-offset: 4px; }
+
 /* ── smaller screens ── */
 @media (min-width: 1081px) and (max-width: 1260px) { .day { padding-inline: 9px 5px; } html[data-lang="ja"] .day h4 { font-size: 15px; } html[data-lang="ja"] .day-note { font-size: 12px; } }
 @media (max-width: 900px) { .menu-quilt { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(92px, 1fr); } }
@@ -425,9 +442,15 @@ html[data-lang="en"] .member h2 { letter-spacing: -.01em; }
   .wa-list { grid-template-columns: repeat(6, 1fr); gap: 20px 12px; }
   .wa-list li { grid-column: span 2; } .wa-list li:nth-child(4) { grid-column: 2 / span 2; }
   .wa-list li:nth-child(-n+3) { grid-column: span 2; }
-  .day { grid-template-columns: 82px 1fr; column-gap: 14px; padding: 14px 16px; }
-  .day h4 { font-size: 17px; }
-  .day-n { font-size: 32px; }
+  .policy section { grid-template-columns: 1fr; }
+  /* all 14 days in about one screen and a bit: short rows, no swiping */
+  .cal { gap: 5px; }
+  .day { grid-template-columns: 74px 1fr; column-gap: 12px; padding: 9px 14px; align-items: center; }
+  .day h4 { font-size: 16px; line-height: 1.35; margin: 0; }
+  .day-n { font-size: 25px; }
+  .day-date { font-size: 12px; margin-top: 2px; }
+  .day-note, html[data-lang="en"] .day-note { font-size: 13px; line-height: 1.5; }
+  .day.goes::after { right: 18px; bottom: -10px; height: 15px; width: 23px; }
   .stop, .stop-r { flex-direction: row; align-items: flex-start; gap: 18px; }
   .stop + .stop { margin-top: 52px; }
   .stop-year { width: 84px; }

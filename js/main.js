@@ -90,6 +90,19 @@
   faces.innerHTML = row(people.slice(0, half), 0) + row(people.slice(half), 2);
   const faceRows = $$('.face-row', faces);
 
+  /* ───────── Stanford students welcomed so far ───────── */
+  // Put the confirmed total here and the line appears under the three circles, e.g. { total: 123, from: 2013, to: 2025 }.
+  // While total is null nothing is shown.
+  const WELCOMED = { total: null, from: 2013, to: 2025 };
+  if (WELCOMED.total) {
+    const { total, from, to } = WELCOMED;
+    const box = $('#tally');
+    box.innerHTML = `<span class="ja">これまでに参加したスタンフォード生</span><span class="en">Stanford students so far</span>
+      <strong><span data-roll>${total}</span><span class="ja unit">名</span></strong>
+      <span class="ja years">${from}年〜${to}年</span><span class="en years">${from}–${to}</span>`;
+    box.hidden = false;
+  }
+
   /* ───────── numbers roll up once ───────── */
   if (!reduced && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver((es) => es.forEach((e) => {
