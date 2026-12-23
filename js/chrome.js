@@ -16,15 +16,16 @@
   </svg>`;
 
   // menu tiles, in page order: link, 日本語, English, cloth colour, page key
+  // The seven colours run in a fixed order, so tiles that touch never match in either layout (5 or 2 columns).
   const TILES = [
     [`${home}#philosophy`, '理念', 'Philosophy', 'gold'],
-    [`${home}#about`, 'SKIPとは', 'What is SKIP', 'cream'],
+    [`${home}#about`, 'SKIPとは', 'What is SKIP', 'green'],
     [`${home}#moments`, 'SKIP 2025', 'SKIP 2025', 'red'],
-    [`${home}#wa`, 'SKIP 2026', 'SKIP 2026', 'blue'],
-    [`${home}#days`, 'スケジュール', 'Schedule', 'sky'],
-    [`${home}#fee`, '参加費', 'Fee', 'gold'],
-    [`${home}#history`, '歴史', 'History', 'cream'],
-    ['team.html', 'メンバー紹介', 'Meet the team', 'pink', 'team'],
+    [`${home}#wa`, 'SKIP 2026', 'SKIP 2026', 'cream'],
+    [`${home}#days`, 'スケジュール', 'Schedule', 'blue'],
+    [`${home}#fee`, '参加費', 'Fee', 'pink'],
+    [`${home}#history`, '歴史', 'History', 'sky'],
+    ['team.html', 'メンバー紹介', 'Meet the team', 'gold', 'team'],
     ['host.html', 'ホストファミリー<wbr>募集', 'Host families', 'green', 'host'],
     [`${home}#join`, 'お問い合わせ', 'Contact', 'red'],
   ];
@@ -118,9 +119,13 @@
       closing = setTimeout(() => { menu.hidden = true; }, 320);
     }
   }
+  // no focus ring after a mouse click or tap; it comes back as soon as the keyboard is used
+  burger.addEventListener('pointerdown', () => burger.classList.add('by-pointer'));
+  burger.addEventListener('blur', () => burger.classList.remove('by-pointer'));
   burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
   for (const box of [menu, header]) box.addEventListener('click', (e) => { if (e.target.closest('a') && document.body.classList.contains('menu-open')) setMenu(false); });
   document.addEventListener('keydown', (e) => {
+    if (['Tab', 'Enter', ' ', 'Escape'].includes(e.key)) burger.classList.remove('by-pointer');
     if (e.key === 'Tab' && document.body.classList.contains('menu-open')) {
       const stops = [...header.querySelectorAll('a, button'), ...menu.querySelectorAll('a')].filter((n) => n.offsetParent);
       const first = stops[0], last = stops[stops.length - 1];

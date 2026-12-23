@@ -101,7 +101,9 @@ html[data-lang="ja"] :is(.day h4, .menu-quilt a, .foot a) { word-break: keep-all
 html[data-lang="ja"] .lang [data-l="ja"], html[data-lang="en"] .lang [data-l="en"] { background: var(--navy); color: #fff; }
 .nav-contact { font: 700 15px/1 var(--latin); text-decoration: none; background: var(--red); color: #fff; padding: 17px 26px; border-radius: 99px; transition: background-color .25s; white-space: nowrap; }
 .nav-contact:hover { background: var(--navy); }
-.burger { width: 44px; height: 44px; display: grid; place-content: center; gap: 8px; }
+.burger { width: 44px; height: 44px; display: grid; place-content: center; gap: 8px; border-radius: 50%; }
+.burger:focus-visible { outline-width: 2px; outline-offset: 0; }
+.burger.by-pointer { outline: none; }
 .burger span { width: 26px; height: 3px; border-radius: 3px; background: currentColor; transition: transform .3s var(--ease); }
 .menu-open .burger span:first-child { transform: translateY(5.5px) rotate(45deg); }
 .menu-open .burger span:last-child { transform: translateY(-5.5px) rotate(-45deg); }
@@ -383,6 +385,7 @@ html[data-lang="en"] .member h2 { letter-spacing: -.01em; }
 .policy h2 { font-size: clamp(20px, 1.9vw, 25px); line-height: 1.5; letter-spacing: 0; }
 .policy p, .policy li { font-size: 16px; line-height: 1.95; max-width: 720px; }
 .policy p + p, .policy p + ul { margin-top: 14px; }
+.policy .ja + .en { margin-top: 0; }
 .policy ul { padding-left: 1.2em; }
 .policy ul li { list-style: disc; }
 .policy li::marker { color: var(--red); }
