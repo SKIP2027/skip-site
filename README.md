@@ -14,7 +14,7 @@ python3 -m http.server 4173
 
 | ファイル | 内容 |
 | --- | --- |
-| `index.html` | トップ（理念、SKIPとは、歴史、年度テーマ、スケジュール、参加費、昨年の様子） |
+| `index.html` | トップ（理念 → SKIPとは → 昨年の様子 → 今年のテーマ・スケジュール・参加費 → 歴史 → 参加者の声 → メンバー → ホストファミリー） |
 | `host.html` | ホストファミリー募集 |
 | `team.html` | メンバー紹介 |
 
@@ -26,6 +26,11 @@ python3 -m http.server 4173
 - **年度の切り替え（例：2027）**：`index.html` と `host.html` の日付・テーマ・参加費・フォームのリンク、`js/main.js` の `DAYS` と `KANJI`（テーマの刺繍）を書き換えます。
 - 文章は日本語（`class="ja"`）と英語（`class="en"`）を並べて書いています。
 
-## 刺繍の表現
+## デザイン（`design/patchwork` 案）
 
-`js/stitch.js` が、ロゴや文字の形をサテンステッチの列に変換して canvas に一針ずつ描いています。ロゴの形は `js/main.js` の `logoShapes()` にあります。
+ロゴの刺繍に使われている色の布を縫い合わせた、パッチワークのデザインです。文章・写真・日程は `main` と同じで、並び順と見せ方だけが違います。
+
+- **色の布**：`class="field f-red"` のように書くと、織り目のある布になります（`f-gold` `f-cream` `f-sky` `f-pink` `f-red` `f-green` `f-blue` `f-navy`）。
+- **刺繍の模様**：`<span class="patch" data-patch="shippo" data-c="blue"></span>`。模様の種類と色は `js/patch.js` にあります。
+- **トップの映像**：`js/film.js`。手紙、紙飛行機、重なる輪、富士山、家、ペン先の順に布が形を変え、最後に SKIP のロゴを縫います。場面は `SCENES` にあります。
+- **縫い目の描画**：`js/stitch.js` が、文字や形をサテンステッチの列に変換して canvas に一針ずつ描きます。

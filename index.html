@@ -8,11 +8,11 @@
 <meta property="og:title" content="SKIP — Stanford × Keio">
 <meta property="og:description" content="Feel Japan. Fuel your world. A two-week exchange in Tokyo, run by Keio students since the first letter in 1955.">
 <meta property="og:image" content="assets/photo/fuji.jpg">
-<meta name="theme-color" content="#0c1430">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Shippori+Mincho:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Shippori+Mincho:wght@800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 <script>
   // language: saved choice, else the browser's
@@ -30,205 +30,177 @@
 
 <main>
 
-<!-- ───────── HERO: the logo, embroidered ───────── -->
-<section class="hero" id="top">
+<!-- ───────── HERO: five pieces of cloth become the logo (js/film.js) ───────── -->
+<section class="hero field" id="top">
   <div class="hero-cloth" id="cloth" role="img" aria-label="SKIP — Stanford × Keio のロゴが刺繍されていく"></div>
   <div class="hero-copy">
-    <p class="eyebrow light"><span class="ja">慶應義塾大学 国際関係会（I.I.R.）</span><span class="en">International Relations Association (I.I.R.), Keio University</span></p>
-    <h1 class="hero-title">Feel Japan.<br><em>Fuel your world.</em></h1>
-    <p class="hero-lede ja">毎年9月、スタンフォード大学の学生を東京に迎えて2週間をともに過ごす、慶應義塾大学の学生主催の交流プログラムです。</p>
-    <p class="hero-lede en">Every September, Keio University students welcome 10–16 Stanford students to Tokyo for two weeks of exchange.</p>
-    <div class="hero-cta">
-      <a class="btn btn-gold" href="#wa"><span class="ja">SKIP 2026 を見る</span><span class="en">See SKIP 2026</span></a>
-      <a class="btn btn-ghost" href="#host"><span class="ja">ホストファミリーになる</span><span class="en">Host a student</span></a>
+    <h1 class="hero-title"><span>Feel Japan.</span> <span>Fuel your world.</span></h1>
+    <div class="hero-row">
+      <div>
+        <p class="kicker"><span class="ja">慶應義塾大学 国際関係会（I.I.R.）</span><span class="en">International Relations Association (I.I.R.), Keio University</span></p>
+        <p class="lede ja">毎年9月、スタンフォード大学の学生を東京に迎えて2週間をともに過ごす、慶應義塾大学の学生主催の交流プログラムです。</p>
+        <p class="lede en">Every September, Keio University students welcome 10–16 Stanford students to Tokyo for two weeks of exchange.</p>
+      </div>
+      <div class="cta">
+      <a class="btn btn-main" href="#wa"><span class="ja">SKIP 2026 を見る</span><span class="en">See SKIP 2026</span></a>
+      <a class="btn btn-sub" href="host.html"><span class="ja">ホストファミリーになる</span><span class="en">Host a student</span></a>
+    </div>
     </div>
   </div>
   <div class="hero-tools">
-    <p class="hint" id="hint"><span class="ja">布をクリックすると花が刺繍されます</span><span class="en">Click the cloth to stitch a flower</span></p>
+    <p class="hint"><span class="ja">布をクリックすると花が刺繍されます</span><span class="en">Click the cloth to stitch a flower</span></p>
     <button class="restitch" id="restitch" type="button"><span class="ja">もう一度縫う</span><span class="en">Stitch again</span></button>
+    <button class="film-pause" id="filmPause" type="button" aria-pressed="false" aria-label="Pause animation / 動きを止める"></button>
   </div>
 </section>
 
 <!-- ───────── PHILOSOPHY: words light up as you read ───────── -->
-<section class="pin manifesto" id="philosophy" style="--screens:2.6">
-  <div class="pin-stage">
-    <div class="wrap">
-      <p class="eyebrow"><span class="ja">理念</span><span class="en">Philosophy</span></p>
-      <p class="manifesto-text ja" data-read>観光ではなく、日本を“感じる”ハンズオンの体験や本音の対話を通して、日本の深さに触れる時間をつくる。そこで得た気づきや視点が参加者自身の世界を広げ、学びや未来の選択を動かす力になる。</p>
-      <p class="manifesto-text en" data-read>Experience Japan not as a tourist, but through hands-on moments, meaningful conversations, and shared challenges that reveal its true depth. These experiences spark new perspectives and confidence — energy you carry back into your own world.</p>
-    </div>
+<section class="creed field f-gold" id="philosophy">
+  <span class="patch p-creed" data-patch="asanoha" data-c="cream" data-spin="0.03"></span>
+  <div class="wrap">
+    <h2 class="kicker"><span class="ja">理念</span><span class="en">Philosophy</span></h2>
+    <p class="creed-text ja" data-read>観光ではなく、日本を“感じる”ハンズオンの体験や本音の対話を通して、日本の深さに触れる時間をつくる。そこで得た気づきや視点が参加者自身の世界を広げ、学びや未来の選択を動かす力になる。</p>
+    <p class="creed-text en" data-read>Experience Japan not as a tourist, but through hands-on moments, meaningful conversations, and shared challenges that reveal its true depth. These experiences spark new perspectives and confidence — energy you carry back into your own world.</p>
   </div>
 </section>
 
 <!-- ───────── WHAT IS SKIP ───────── -->
 <section class="about" id="about">
+  <span class="patch p-about" data-patch="shippo" data-c="sky" data-spin="-0.03"></span>
   <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow"><span class="ja">SKIPとは</span><span class="en">What is SKIP</span></p>
-      <h2 class="ja">文化交流のその先へ</h2>
-      <h2 class="en">Beyond cultural exchange</h2>
-      <p class="sec-lede ja">SKIP（Silicon Valley Keio International Program）は、スタンフォード大学と慶應義塾大学の学生の交流を目的とした国際交流プログラムです。慶應義塾大学の公式学生団体である国際関係会（I.I.R.）が運営しています。日本文化の紹介にとどまらず、日本とアメリカが共に直面する課題にも焦点を当てています。</p>
-      <p class="sec-lede en">SKIP (Silicon Valley Keio International Program) is an exchange program between students of Stanford University and Keio University, organized by the International Relations Association (I.I.R.), an official student organization of Keio. Rather than stopping at an introduction to Japanese culture, it focuses on challenges that Japan and the United States share.</p>
-    </div>
-    <div class="pillars">
-      <article class="pillar">
-        <div class="frame" data-reveal><img src="assets/photo/y25-2.jpg" alt="和食の料理教室で、できあがった料理を囲むスタンフォード生と慶應生" loading="lazy" width="1200" height="900"></div>
-        
-        <h3><span class="ja">体験を通じた学び</span><span class="en">Learning through experience</span></h3>
-        <p class="ja">企業訪問や伝統文化の体験、被災地の訪問など、実際に足を運んで学ぶ機会を用意しています。机上の学習だけではわからない日本の姿を、自分の経験を通して知ってもらうためです。</p>
-        <p class="en">Past programs have included company visits, traditional culture, and visits to disaster-affected areas, so that participants can discover sides of Japan that cannot be understood from a desk.</p>
-      </article>
-      <article class="pillar">
-        <div class="frame" data-reveal><img src="assets/photo/y25-7.jpg" alt="電車の座席に並んで座る、スタンフォード生と慶應生" loading="lazy" width="1200" height="900"></div>
-        
-        <h3><span class="ja">深い知的交流</span><span class="en">Deep intellectual exchange</span></h3>
-        <p class="ja">対話と相互理解を重視しています。将来の日米関係を担う学生どうしが、プログラムのあとも続く関係を築くことを目指しています。</p>
-        <p class="en">We place great emphasis on dialogue and mutual understanding, aiming for lasting bonds between students who will shape the future of Japan–U.S. relations.</p>
-      </article>
-    </div>
-    <dl class="facts">
-      <div><dt>1956</dt><dd><span class="ja">年、最初の交換留学生を派遣</span><span class="en">first exchange student sent to Stanford</span></dd></div>
-      <div><dt>10–16</dt><dd><span class="ja">名のスタンフォード生が毎年参加</span><span class="en">Stanford students welcomed each year</span></dd></div>
-      <div><dt>14</dt><dd><span class="ja">日間のプログラム（ホームステイ）</span><span class="en">days living with a host family</span></dd></div>
-    </dl>
-  </div>
-</section>
-
-<!-- ───────── HISTORY: one thread, 1955 → today ───────── -->
-<section class="pin history" id="history" style="--screens:4.2">
-  <div class="pin-stage">
-    <div class="wrap history-head">
-      <p class="eyebrow light"><span class="ja">歴史</span><span class="en">History</span></p>
-      <h2 class="ja">1955年から続く交流</h2>
-      <h2 class="en">An exchange that began in 1955</h2>
-    </div>
-    <div class="track-clip">
-      <div class="track" id="track">
-        <div class="thread" aria-hidden="true"><span id="thread"></span></div>
-        <article class="era"><p class="year">1955</p><h3><span class="ja">スタンフォードから手紙が届く</span><span class="en">A letter from Stanford</span></h3>
-          <p class="ja">1955年の冬、慶應義塾大学 I.I.R. のオフィスに、スタンフォード大学から手紙が届きました。慶應との交換留学プログラムを設立したい、という内容でした。</p>
-          <p class="en">In the winter of 1955, a letter arrived at the I.I.R. office at Keio. Stanford University wished to establish an exchange program.</p></article>
-        <article class="era"><p class="year">1956</p><h3><span class="ja">最初の留学生を派遣</span><span class="en">The first student is sent</span></h3>
-          <p class="ja">当時の日本は物資も外貨も不足していて、海外渡航は制限されていました。最初の交換留学生となった小田氏は、軍用機でスタンフォード大学へ渡りました。</p>
-          <p class="en">Japan was still short of materials and foreign currency, and travel abroad was restricted. The first exchange student, Mr. Oda, travelled to Stanford on a military plane.</p></article>
-        <article class="era"><p class="year">1957</p><h3><span class="ja">スタンフォードから最初の留学生</span><span class="en">The first student from Stanford</span></h3>
-          <p class="ja">受け入れのための資金が足りず、I.I.R. はパーティーを開くなどして資金を集めました。こうして、最初の留学生としてマーシャル氏を迎えることができました。</p>
-          <p class="en">There was not enough money to host, so the I.I.R. raised funds by holding parties, and welcomed Mr. Marshall as the first student from Stanford.</p></article>
-        <article class="era era-quote"><p class="year">1962</p>
-          <blockquote class="ja">「このプログラムは私たちの人生を大きく変え、多くの参加者が、日本とアメリカの交流に関わる仕事を選ぶことになりました。」</blockquote>
-          <blockquote class="en">“The program changed our lives, and many of us ended up choosing careers that involve communication between the two countries.”</blockquote>
-          <p class="ja">久野氏（1962年にスタンフォード大学へ留学）</p><p class="en">Ms. Kuno, who studied at Stanford in 1962</p></article>
-        <article class="era"><p class="year">2011</p><h3><span class="ja">再開のきっかけ</span><span class="en">A request to restart</span></h3>
-          <p class="ja">その後、交流は数十年にわたって活発には行われませんでした。2011年、SJEC から I.I.R. に、学生派遣を再開したいという要請がありました。</p>
-          <p class="en">For decades the exchange was not actively run. In 2011, SJEC asked the I.I.R. to start sending students again.</p></article>
-        <article class="era"><p class="year">2013</p><h3><span class="ja">SKIP が始まる</span><span class="en">SKIP begins</span></h3>
-          <p class="ja">2年後の2013年に SKIP が始動し、スタンフォードと慶應の交流が再び動き出しました。</p>
-          <p class="en">Two years later, in 2013, SKIP started and the exchange between Stanford and Keio was under way again.</p></article>
-        <article class="era era-now"><p class="year">2026</p><h3>Japan Unveiled</h3>
-          <p class="ja">2026年のテーマは「わ」です。</p>
-          <p class="en">The theme for 2026 is “Wa.”</p></article>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ───────── 2026 OPENER: the photograph opens up ───────── -->
-<section class="pin opener" id="unveiled" style="--screens:2.2">
-  <div class="pin-stage">
-    <div class="opener-photo" id="openerPhoto"><img src="assets/photo/fuji.jpg" alt="紅葉の山並みの向こうに見える、雪をかぶった富士山" width="2200" height="1140"></div>
-    <div class="opener-copy" id="openerCopy">
-      <p class="eyebrow light">SKIP 2026 · Aug 30 – Sep 12</p>
-      <h2>Japan Unveiled</h2>
-      <p class="opener-sub">“Wa”-nder the Roots of the Japanese Spirit</p>
-    </div>
-  </div>
-</section>
-
-<!-- ───────── WA: five kanji, one sound ───────── -->
-<section class="pin wa" id="wa" style="--screens:5">
-  <div class="pin-stage">
-    <div class="wrap wa-grid">
-      <div class="wa-cloth-box">
-        <div class="wa-cloth" id="waCloth" role="img" aria-label="「わ」と読む漢字が一文字ずつ刺繍される"></div>
-      </div>
-      <div class="wa-side">
-        <p class="eyebrow">SKIP 2026</p>
-        <h2 class="ja">2026年のテーマは「わ」</h2>
-        <h2 class="en">The 2026 theme: “Wa”</h2>
-        <ol class="wa-list" id="waList">
-          <li><button type="button" data-i="0"><b>和</b><span><span class="ja">調和</span><span class="en">Harmony</span></span></button></li>
-          <li><button type="button" data-i="1"><b>笑</b><span><span class="ja">ユーモア</span><span class="en">Humor</span></span></button></li>
-          <li><button type="button" data-i="2"><b>輪</b><span><span class="ja">つながり</span><span class="en">Connection</span></span></button></li>
-          <li><button type="button" data-i="3"><b>葉</b><span><span class="ja">自然と土地</span><span class="en">Nature and land</span></span></button></li>
-          <li><button type="button" data-i="4"><b>話</b><span><span class="ja">語り</span><span class="en">Storytelling</span></span></button></li>
-        </ol>
-        <p class="wa-note ja">日本語の「わ」には、ひとつではない意味があります。同じ音でも意味の異なる「わ」と漢字を手がかりに、2週間かけて日本の文化・言語・哲学をたどります。</p>
-        <p class="wa-note en">In Japanese, “Wa” has more than one meaning. Using the sound and its kanji as clues, we spend two weeks exploring Japanese culture, language, and philosophy.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ───────── 14 DAYS ───────── -->
-<section class="days" id="days">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow light"><span class="ja">スケジュール</span><span class="en">Schedule</span></p>
-      <h2 class="ja">14日間のスケジュール</h2>
-      <h2 class="en">The 14-day schedule</h2>
-      <p class="sec-lede ja">伝統文化の体験、山梨へのショートトリップ、葉山での2日間、企業訪問などを予定しています。週末はホストファミリーと過ごします。</p>
-      <p class="sec-lede en">Traditional culture, a short trip to Yamanashi, two days in Hayama, and company visits. The weekend is spent with your host family.</p>
-    </div>
-  </div>
-  <div class="rail" id="rail" tabindex="0" aria-label="14 day schedule"></div>
-  <div class="wrap rail-foot">
-    <p class="rail-hint"><span class="ja">横にスクロールできます</span><span class="en">Scroll sideways</span></p>
-    <div class="rail-bar" aria-hidden="true"><span id="railBar"></span></div>
-  </div>
-</section>
-
-<!-- ───────── LAST YEAR ───────── -->
-<section class="moments" id="moments">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow"><span class="ja">昨年のプログラム</span><span class="en">Last year</span></p>
-      <h2 class="ja">SKIP 2025 の様子</h2>
-      <p class="sec-lede ja">テーマは “What is it like to live in Japan?（日本で暮らすのはどんな感じ？）” でした。食文化・伝統、都市開発、ショートトリップなどを通して、日本の日常を体験してもらいました。</p>
-      <h2 class="en">Scenes from SKIP 2025</h2>
-      <p class="sec-lede en">The theme was “What is it like to live in Japan?” — two weeks of food and tradition, town development, and a short trip, built around everyday life.</p>
-    </div>
-    <div class="mosaic">
-      <div class="frame m-a" data-reveal><img src="assets/photo/home-2.jpg" alt="企業訪問先のオフィスで集合写真を撮るSKIP 2025の参加者" loading="lazy" width="1477" height="1108"></div>
-      <div class="frame m-b" data-reveal><img src="assets/photo/home-1.jpg" alt="お寺の本堂前の階段に集まった参加者" loading="lazy" width="1108" height="1477"></div>
-      <div class="frame m-c" data-reveal><img src="assets/photo/y25-6.jpg" alt="夕暮れの砂浜に並ぶ参加者" loading="lazy" width="1200" height="900"></div>
-      <div class="frame m-d" data-reveal><img src="assets/photo/y25-3.jpg" alt="ピンク色の展示室で手でハートを作る参加者" loading="lazy" width="1200" height="675"></div>
-      <div class="frame m-e" data-reveal><img src="assets/photo/y25-8.jpg" alt="修了証を手に並ぶスタンフォード生" loading="lazy" width="1200" height="900"></div>
-      <div class="frame m-f" data-reveal><img src="assets/photo/y25-5.jpg" alt="東京都の防災対策についての講義のあとの集合写真" loading="lazy" width="1200" height="675"></div>
-    </div>
-    <ul class="places">
-      <li><span class="ja">和食とそば打ち</span><span class="en">Washoku and soba</span></li>
-      <li><span class="ja">ソフトバンク・サンリオ本社</span><span class="en">SoftBank and Sanrio HQ</span></li>
-      <li><span class="ja">福島へのショートトリップ</span><span class="en">Three days in Fukushima</span></li>
-      <li><span class="ja">東京都庁と渋谷区役所</span><span class="en">Tokyo and Shibuya city halls</span></li>
-      <li><span class="ja">葉山の中学校で給食</span><span class="en">School lunch in Hayama</span></li>
-      <li><span class="ja">お寺での流しそうめん</span><span class="en">Nagashi somen at a temple</span></li>
-    </ul>
-  </div>
-</section>
-
-<!-- ───────── FEE & HOMESTAY ───────── -->
-<section class="fee" id="fee">
-  <img class="fee-bg" src="assets/photo/tokyo-night.jpg" alt="" loading="lazy" width="1333" height="2000">
-  <div class="wrap fee-grid">
-    <div>
-      <p class="eyebrow light"><span class="ja">参加費</span><span class="en">Participation fee</span></p>
-      <p class="price">$1,500</p>
-      <p class="fee-lede ja">プログラム期間中の主な費用が含まれています。</p>
-      <p class="fee-lede en">The fee covers the main costs during the program.</p>
-    </div>
-    <div class="fee-cols">
+    <div class="about-top">
       <div>
-        <h3><span class="ja">含まれるもの</span><span class="en">Included</span></h3>
+        <p class="kicker"><span class="ja">SKIPとは</span><span class="en">What is SKIP</span></p>
+        <h2 class="ja">文化交流<i class="k">の</i><br>その先<i class="k">へ</i></h2>
+        <h2 class="en">Beyond cultural exchange</h2>
+      </div>
+      <div class="about-lede">
+        <p class="lede ja">SKIP（Silicon Valley Keio International Program）は、スタンフォード大学と慶應義塾大学の学生の交流を目的とした国際交流プログラムです。慶應義塾大学の公式学生団体である国際関係会（I.I.R.）が運営しています。日本文化の紹介にとどまらず、日本とアメリカが共に直面する課題にも焦点を当てています。</p>
+        <p class="lede en">SKIP (Silicon Valley Keio International Program) is an exchange program between students of Stanford University and Keio University, organized by the International Relations Association (I.I.R.), an official student organization of Keio. Rather than stopping at an introduction to Japanese culture, it focuses on challenges that Japan and the United States share.</p>
+      </div>
+    </div>
+    <dl class="discs">
+        <div class="disc field f-red" data-rv><dt data-roll>1956</dt><dd><span class="ja">年、最初の交換留学生を派遣</span><span class="en">first exchange student sent to Stanford</span></dd></div>
+        <div class="disc field f-gold" data-rv><dt data-roll>10–16</dt><dd><span class="ja">名のスタンフォード生が毎年参加</span><span class="en">Stanford students welcomed each year</span></dd></div>
+        <div class="disc field f-navy" data-rv><dt data-roll>14</dt><dd><span class="ja">日間のプログラム（ホームステイ）</span><span class="en">days living with a host family</span></dd></div>
+    </dl>
+    <div class="pillars">
+      <article class="pillar" data-rv>
+        <img src="assets/photo/y25-2.jpg" alt="和食の料理教室で、できあがった料理を囲むスタンフォード生と慶應生" loading="lazy" width="1200" height="900">
+        <div class="pillar-text field f-green"><h3><span class="ja">体験を通じた学び</span><span class="en">Learning through experience</span></h3>
+        <p class="ja">企業訪問や伝統文化の体験、被災地の訪問など、実際に足を運んで学ぶ機会を用意しています。机上の学習だけではわからない日本の姿を、自分の経験を通して知ってもらうためです。</p>
+        <p class="en">Past programs have included company visits, traditional culture, and visits to disaster-affected areas, so that participants can discover sides of Japan that cannot be understood from a desk.</p></div>
+      </article>
+      <article class="pillar" data-rv>
+        <img src="assets/photo/y25-7.jpg" alt="電車の座席に並んで座る、スタンフォード生と慶應生" loading="lazy" width="1200" height="900">
+        <div class="pillar-text field f-blue"><h3><span class="ja">深い知的交流</span><span class="en">Deep intellectual exchange</span></h3>
+        <p class="ja">対話と相互理解を重視しています。将来の日米関係を担う学生どうしが、プログラムのあとも続く関係を築くことを目指しています。</p>
+        <p class="en">We place great emphasis on dialogue and mutual understanding, aiming for lasting bonds between students who will shape the future of Japan–U.S. relations.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ───────── LAST YEAR: a quilt of photographs ───────── -->
+<section class="moments field f-cream" id="moments">
+  <div class="wrap split-head">
+    <div>
+      <p class="kicker"><span class="ja">昨年のプログラム</span><span class="en">Last year</span></p>
+      <h2 class="ja">SKIP 2025 <i class="k">の</i>様子</h2>
+      <h2 class="en">Scenes from SKIP 2025</h2>
+    </div>
+    <div>
+      <p class="lede ja">テーマは “What is it like to live in Japan?（日本で暮らすのはどんな感じ？）” でした。食文化・伝統、都市開発、ショートトリップなどを通して、日本の日常を体験してもらいました。</p>
+        <p class="lede en">The theme was “What is it like to live in Japan?” — two weeks of food and tradition, town development, and a short trip, built around everyday life.</p>
+    </div>
+  </div>
+  <ul class="places">
+    <li class="q-t field f-gold"><span class="ja">和食とそば打ち</span><span class="en">Washoku and soba</span></li>
+    <li class="q-t field f-green"><span class="ja">ソフトバンク・サンリオ本社</span><span class="en">SoftBank and Sanrio HQ</span></li>
+    <li class="q-t field f-blue"><span class="ja">福島へのショートトリップ</span><span class="en">Three days in Fukushima</span></li>
+    <li class="q-t field f-pink"><span class="ja">東京都庁と渋谷区役所</span><span class="en">Tokyo and Shibuya city halls</span></li>
+    <li class="q-t field f-red"><span class="ja">葉山の中学校で給食</span><span class="en">School lunch in Hayama</span></li>
+    <li class="q-t field f-sky"><span class="ja">お寺での流しそうめん</span><span class="en">Nagashi somen at a temple</span></li>
+  </ul>
+  <div class="quilt">
+    <div class="q m-a"><img src="assets/photo/home-2.jpg" alt="企業訪問先のオフィスで集合写真を撮るSKIP 2025の参加者" loading="lazy" width="1477" height="1108"></div>
+    <div class="q m-b"><img src="assets/photo/home-1.jpg" alt="お寺の本堂前の階段に集まった参加者" loading="lazy" width="1108" height="1477"></div>
+    <div class="q m-c"><img src="assets/photo/y25-6.jpg" alt="夕暮れの砂浜に並ぶ参加者" loading="lazy" width="1200" height="900"></div>
+    <div class="q m-d"><img src="assets/photo/y25-3.jpg" alt="ピンク色の展示室で手でハートを作る参加者" loading="lazy" width="1200" height="675"></div>
+    <div class="q m-e"><img src="assets/photo/y25-8.jpg" alt="修了証を手に並ぶスタンフォード生" loading="lazy" width="1200" height="900"></div>
+    <div class="q m-f"><img src="assets/photo/y25-5.jpg" alt="東京都の防災対策についての講義のあとの集合写真" loading="lazy" width="1200" height="675"></div>
+  </div>
+</section>
+
+<!-- ───────── THIS YEAR: theme, schedule and fee, on one cloth ───────── -->
+<section class="y26 field f-sky" id="unveiled">
+  <div class="wrap year-head">
+    <div class="year-photo" id="yearPhoto"><img src="assets/photo/fuji.jpg" alt="紅葉の山並みの向こうに見える、雪をかぶった富士山" width="2200" height="1140"></div>
+    <span class="patch p-sun" data-patch="disc" data-c="red"></span>
+    <div class="year-copy">
+      <h2>Japan Unveiled</h2>
+      <p class="year-sub">“Wa”-nder the Roots of the Japanese Spirit</p>
+      <p class="year-date">SKIP 2026 · Aug 30 – Sep 12</p>
+    </div>
+  </div>
+
+  <div class="stack">
+    <span class="patch p-fan" data-patch="fan" data-c="red" data-spin="0.04"></span>
+    <span class="patch p-wave" data-patch="seigaiha" data-c="blue"></span>
+    <span class="patch p-nib" data-patch="nib" data-c="red" data-spin="-0.05"></span>
+    <span class="patch p-ring" data-patch="ring" data-c="red"></span>
+    <span class="patch p-star" data-patch="asanoha" data-c="blue" data-spin="0.05"></span>
+
+    <!-- WA: five kanji, one sound -->
+    <article class="card wa" id="wa">
+      <div class="wa-head">
+        <div>
+          <p class="kicker">SKIP 2026</p>
+          <h3 class="card-h ja">2026年<i class="k">の</i>テーマ<i class="k">は</i>「わ」</h3>
+          <h3 class="card-h en">The 2026 theme: “Wa”</h3>
+        </div>
+        <div>
+          <p class="lede ja">日本語の「わ」には、ひとつではない意味があります。同じ音でも意味の異なる「わ」と漢字を手がかりに、2週間かけて日本の文化・言語・哲学をたどります。</p>
+        <p class="lede en">In Japanese, “Wa” has more than one meaning. Using the sound and its kanji as clues, we spend two weeks exploring Japanese culture, language, and philosophy.</p>
+        </div>
+      </div>
+      <ol class="wa-list" id="waList">
+          <li><button type="button" data-i="0"><span class="hoop" role="img" aria-label="和"></span><span><span class="ja">調和</span><span class="en">Harmony</span></span></button></li>
+          <li><button type="button" data-i="1"><span class="hoop" role="img" aria-label="笑"></span><span><span class="ja">ユーモア</span><span class="en">Humor</span></span></button></li>
+          <li><button type="button" data-i="2"><span class="hoop" role="img" aria-label="輪"></span><span><span class="ja">つながり</span><span class="en">Connection</span></span></button></li>
+          <li><button type="button" data-i="3"><span class="hoop" role="img" aria-label="葉"></span><span><span class="ja">自然と土地</span><span class="en">Nature and land</span></span></button></li>
+          <li><button type="button" data-i="4"><span class="hoop" role="img" aria-label="話"></span><span><span class="ja">語り</span><span class="en">Storytelling</span></span></button></li>
+      </ol>
+    </article>
+
+    <!-- 14 DAYS: a two-week calendar -->
+    <article class="card days" id="days">
+      <div class="wa-head">
+        <div>
+          <p class="kicker"><span class="ja">スケジュール</span><span class="en">Schedule</span></p>
+          <h3 class="card-h ja">14日間<i class="k">の</i>スケジュール</h3>
+          <h3 class="card-h en">The 14-day schedule</h3>
+        </div>
+        <div>
+          <p class="lede ja">伝統文化の体験、山梨へのショートトリップ、葉山での2日間、企業訪問などを予定しています。週末はホストファミリーと過ごします。</p>
+        <p class="lede en">Traditional culture, a short trip to Yamanashi, two days in Hayama, and company visits. The weekend is spent with your host family.</p>
+        </div>
+      </div>
+      <ol class="cal" id="cal"></ol>
+    </article>
+
+    <!-- FEE & HOMESTAY -->
+    <article class="card fee" id="fee">
+      <div class="fee-price f-navy">
+        <img class="fee-bg" src="assets/photo/tokyo-night.jpg" alt="" loading="lazy" width="1333" height="2000">
+        <h3 class="kicker"><span class="ja">参加費</span><span class="en">Participation fee</span></h3>
+        <p class="price">$1,500</p>
+        <p class="fee-lede ja">プログラム期間中の主な費用が含まれています。</p>
+        <p class="fee-lede en">The fee covers the main costs during the program.</p>
+      </div>
+      <div class="fee-cols">
+      <div>
+        <h4><span class="ja">含まれるもの</span><span class="en">Included</span></h4>
         <ul class="ticks">
           <li><span class="ja">プログラム中の交通費</span><span class="en">Transportation during the program</span></li>
           <li><span class="ja">小旅行・見学</span><span class="en">Excursions</span></li>
@@ -238,70 +210,125 @@
         </ul>
       </div>
       <div>
-        <h3><span class="ja">ホームステイ</span><span class="en">Your homestay</span></h3>
+        <h4><span class="ja">ホームステイ</span><span class="en">Your homestay</span></h4>
         <p class="ja">滞在先は、渋谷からおよそ45分圏内のご家庭です。ホストファミリーは慶應義塾大学の卒業生や、SKIPに関わる現役学生の家庭が中心で、事前に事務局が審査を行っています。</p>
         <p class="en">You will be assigned a host family living about 45 minutes from Shibuya. Host families are mainly Keio alumni or families of current SKIP students, and each is checked beforehand.</p>
         <p class="fine ja">自由行動日・ホストファミリーデイの交通費と昼食は含まれません。</p>
         <p class="fine en">Transportation and lunch on free days and host family days are not included.</p>
       </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ───────── HISTORY: the pen nib draws one thread, 1955 → today ───────── -->
+<section class="history" id="history">
+  <div class="wrap">
+    <div class="center-head">
+      <p class="kicker"><span class="ja">歴史</span><span class="en">History</span></p>
+      <h2 class="ja">1955年<i class="k">から</i>続く交流</h2>
+      <h2 class="en">An exchange that began in 1955</h2>
+    </div>
+    <div class="route" id="route">
+      <svg class="route-line" id="routeLine" aria-hidden="true"><defs><mask id="routeMask" maskUnits="userSpaceOnUse"><path id="routeShow" fill="none" stroke="#fff" stroke-width="14"/></mask></defs><path id="routeBase" fill="none"/><path id="routeThread" fill="none" mask="url(#routeMask)"/></svg>
+      <svg class="route-nib" id="routeNib" viewBox="0 0 440 176" aria-hidden="true"><path fill="#2f8a55" d="M118 2 365 68H88q38-24 30-66Z"/><path fill="#2a5fc0" d="M118 174 365 108H88q38 24 30 66Z"/><path fill="#b3283a" d="M2 55q18 11 36 13h327l71 20-71 20H38q-18 2-36 13 11-33 0-66Z"/><path fill="#e0ad43" d="M306 82.5 438 88l-132 5.5Z"/><circle fill="#e0ad43" cx="306" cy="88" r="10.5"/></svg>
+      <ol>
+      <li class="stop stop-l">
+        <div class="stop-year field f-red"><p class="year">1955</p></div>
+        <div class="stop-text"><h3><span class="ja">スタンフォードから手紙が届く</span><span class="en">A letter from Stanford</span></h3>
+          <p class="ja">1955年の冬、慶應義塾大学 I.I.R. のオフィスに、スタンフォード大学から手紙が届きました。慶應との交換留学プログラムを設立したい、という内容でした。</p>
+          <p class="en">In the winter of 1955, a letter arrived at the I.I.R. office at Keio. Stanford University wished to establish an exchange program.</p></div>
+      </li>
+      <li class="stop stop-r">
+        <div class="stop-year field f-blue"><p class="year">1956</p></div>
+        <div class="stop-text"><h3><span class="ja">最初の留学生を派遣</span><span class="en">The first student is sent</span></h3>
+          <p class="ja">当時の日本は物資も外貨も不足していて、海外渡航は制限されていました。最初の交換留学生となった小田氏は、軍用機でスタンフォード大学へ渡りました。</p>
+          <p class="en">Japan was still short of materials and foreign currency, and travel abroad was restricted. The first exchange student, Mr. Oda, travelled to Stanford on a military plane.</p></div>
+      </li>
+      <li class="stop stop-l">
+        <div class="stop-year field f-gold"><p class="year">1957</p></div>
+        <div class="stop-text"><h3><span class="ja">スタンフォードから最初の留学生</span><span class="en">The first student from Stanford</span></h3>
+          <p class="ja">受け入れのための資金が足りず、I.I.R. はパーティーを開くなどして資金を集めました。こうして、最初の留学生としてマーシャル氏を迎えることができました。</p>
+          <p class="en">There was not enough money to host, so the I.I.R. raised funds by holding parties, and welcomed Mr. Marshall as the first student from Stanford.</p></div>
+      </li>
+      <li class="stop stop-r stop-quote">
+        <div class="stop-year field f-green"><p class="year">1962</p></div>
+        <div class="stop-text"><blockquote class="ja">「このプログラムは私たちの人生を大きく変え、多くの参加者が、日本とアメリカの交流に関わる仕事を選ぶことになりました。」</blockquote>
+          <blockquote class="en">“The program changed our lives, and many of us ended up choosing careers that involve communication between the two countries.”</blockquote>
+          <p class="ja">久野氏（1962年にスタンフォード大学へ留学）</p><p class="en">Ms. Kuno, who studied at Stanford in 1962</p></div>
+      </li>
+      <li class="stop stop-l">
+        <div class="stop-year field f-red"><p class="year">2011</p></div>
+        <div class="stop-text"><h3><span class="ja">再開のきっかけ</span><span class="en">A request to restart</span></h3>
+          <p class="ja">その後、交流は数十年にわたって活発には行われませんでした。2011年、SJEC から I.I.R. に、学生派遣を再開したいという要請がありました。</p>
+          <p class="en">For decades the exchange was not actively run. In 2011, SJEC asked the I.I.R. to start sending students again.</p></div>
+      </li>
+      <li class="stop stop-r">
+        <div class="stop-year field f-blue"><p class="year">2013</p></div>
+        <div class="stop-text"><h3><span class="ja">SKIP が始まる</span><span class="en">SKIP begins</span></h3>
+          <p class="ja">2年後の2013年に SKIP が始動し、スタンフォードと慶應の交流が再び動き出しました。</p>
+          <p class="en">Two years later, in 2013, SKIP started and the exchange between Stanford and Keio was under way again.</p></div>
+      </li>
+      <li class="stop stop-l stop-now">
+        <div class="stop-year field f-navy"><p class="year">2026</p></div>
+        <div class="stop-text"><h3>Japan Unveiled</h3>
+          <p class="ja">2026年のテーマは「わ」です。</p>
+          <p class="en">The theme for 2026 is “Wa.”</p></div>
+      </li>
+      </ol>
     </div>
   </div>
 </section>
 
 <!-- ───────── VOICES ───────── -->
-<section class="voices" id="voices">
+<section class="voices field f-red" id="voices">
+  <span class="patch p-voice" data-patch="seigaiha" data-c="pink"></span>
   <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow"><span class="ja">参加者の声 ・ SKIP 2025</span><span class="en">In their words · SKIP 2025</span></p>
-    </div>
-    <blockquote class="big-quote">
-      <p class="en">“Like literally the most fun 2 weeks of my life.”</p>
-      <p class="ja">「大げさじゃなく、人生で一番楽しい2週間だった。」</p>
-      <footer><span class="ja">スタンフォード大学 参加者</span><span class="en">Stanford participant</span></footer>
-    </blockquote>
-    <div class="quotes">
-      <blockquote><p class="en">“I will never forget this program and I am so appreciative to all of you for putting so much work into it.”</p><p class="ja">「このプログラムのことは一生忘れません。あんなに一生懸命準備してくれた運営のみんな、本当にありがとう。」</p><footer><span class="ja">スタンフォード大学 参加者</span><span class="en">Stanford participant</span></footer></blockquote>
-      <blockquote><p class="en">“I truly enjoyed my time and was super happy to meet and get to know everyone. Japan is awesome!”</p><p class="ja">「みんなに出会えて、仲良くなれたことが本当に幸せです。日本大好き！」</p><footer><span class="ja">スタンフォード大学 参加者</span><span class="en">Stanford participant</span></footer></blockquote>
-      <blockquote><p class="ja">「子どもたちも、一緒に遊んだり出かけたりするのがとても楽しかったようです。海外に興味を持ってくれたのも、親としては嬉しいことです。」</p><p class="en">“Our children loved playing and going out together. As parents, we were glad to see them become curious about the world.”</p><footer><span class="ja">ホストファミリー ・ SKIP 2025</span><span class="en">Host family, SKIP 2025 (translated)</span></footer></blockquote>
-      <blockquote><p class="ja">「スタンフォード生も慶應の学生もOBの方もオープンな雰囲気で、私たちホストファミリーも一緒になって国際交流を楽しめました。」</p><p class="en">“Stanford students, Keio students and alumni were all so open. We host families got to enjoy the exchange right alongside them.”</p><footer><span class="ja">ホストファミリー ・ SKIP 2023</span><span class="en">Host family, SKIP 2023 (translated)</span></footer></blockquote>
+    <h2 class="kicker"><span class="ja">参加者の声 ・ SKIP 2025</span><span class="en">In their words · SKIP 2025</span></h2>
+    <blockquote class="say say-big" data-rv><div class="bubble"><p class="en">“Like literally the most fun 2 weeks of my life.”</p>
+      <p class="ja">「大げさじゃなく、人生で一番楽しい2週間だった。」</p></div><footer><span class="ja">スタンフォード大学 参加者</span><span class="en">Stanford participant</span></footer></blockquote>
+    <div class="says">
+      <blockquote class="say say-l" data-rv><div class="bubble"><p class="en">“I will never forget this program and I am so appreciative to all of you for putting so much work into it.”</p><p class="ja">「このプログラムのことは一生忘れません。あんなに一生懸命準備してくれた運営のみんな、本当にありがとう。」</p></div><footer><span class="ja">スタンフォード大学 参加者</span><span class="en">Stanford participant</span></footer></blockquote>
+      <blockquote class="say say-r" data-rv><div class="bubble"><p class="en">“I truly enjoyed my time and was super happy to meet and get to know everyone. Japan is awesome!”</p><p class="ja">「みんなに出会えて、仲良くなれたことが本当に幸せです。日本大好き！」</p></div><footer><span class="ja">スタンフォード大学 参加者</span><span class="en">Stanford participant</span></footer></blockquote>
+      <blockquote class="say say-l say-host" data-rv><div class="bubble"><p class="ja">「子どもたちも、一緒に遊んだり出かけたりするのがとても楽しかったようです。海外に興味を持ってくれたのも、親としては嬉しいことです。」</p><p class="en">“Our children loved playing and going out together. As parents, we were glad to see them become curious about the world.”</p></div><footer><span class="ja">ホストファミリー ・ SKIP 2025</span><span class="en">Host family, SKIP 2025 (translated)</span></footer></blockquote>
+      <blockquote class="say say-r say-host" data-rv><div class="bubble"><p class="ja">「スタンフォード生も慶應の学生もOBの方もオープンな雰囲気で、私たちホストファミリーも一緒になって国際交流を楽しめました。」</p><p class="en">“Stanford students, Keio students and alumni were all so open. We host families got to enjoy the exchange right alongside them.”</p></div><footer><span class="ja">ホストファミリー ・ SKIP 2023</span><span class="en">Host family, SKIP 2023 (translated)</span></footer></blockquote>
     </div>
   </div>
 </section>
 
-<!-- ───────── MORE PAGES ───────── -->
-<section class="doors" id="more">
-  <div class="wrap doors-grid">
-    <a class="door" href="host.html">
-      <div class="door-photo"><img src="assets/photo/beach.jpg" alt="夕暮れの砂浜に集まったスタンフォード生と慶應生" loading="lazy" width="1179" height="727"></div>
-      <div class="door-copy">
-        <h2 class="ja">ホストファミリー募集</h2><h2 class="en">Host families</h2>
-        <p class="ja">スタンフォード大学の学生を2週間受け入れてくださるご家庭を募集しています。</p>
-        <p class="en">We are looking for families to host a Stanford student for two weeks.</p>
-        <span class="door-go"><span class="ja">募集要項を見る</span><span class="en">See the details</span></span>
-      </div>
-    </a>
-    <a class="door" href="team.html">
-      <div class="door-photo door-faces" id="doorFaces" aria-hidden="true"></div>
-      <div class="door-copy">
-        <h2 class="ja">メンバー紹介</h2><h2 class="en">Meet the team</h2>
+<!-- ───────── TEAM AND HOST FAMILIES ───────── -->
+<section class="crew" id="more">
+  <div class="wrap crew-head">
+    <div><h2 class="ja">メンバー紹介</h2><h2 class="en">Meet the team</h2>
         <p class="ja">SKIPを企画・運営している慶應義塾大学の学生を紹介します。</p>
         <p class="en">The Keio University students who plan and run SKIP.</p>
-        <span class="door-go"><span class="ja">メンバーを見る</span><span class="en">See the members</span></span>
-      </div>
-    </a>
+        </div><a class="btn btn-line" href="team.html"><span class="ja">メンバーを見る</span><span class="en">See the members</span></a>
+  </div>
+  <div class="faces" id="faces" aria-hidden="true"></div>
+</section>
+<section class="hostcall field f-green">
+  <span class="patch p-house" data-patch="house" data-c="red"></span>
+  <div class="wrap hostcall-in">
+    <div class="hostcall-photo"><img src="assets/photo/beach.jpg" alt="夕暮れの砂浜に集まったスタンフォード生と慶應生" loading="lazy" width="1179" height="727"></div>
+    <div>
+      <h2 class="ja">ホストファミリー募集</h2><h2 class="en">Host families</h2>
+        <p class="ja">スタンフォード大学の学生を2週間受け入れてくださるご家庭を募集しています。</p>
+        <p class="en">We are looking for families to host a Stanford student for two weeks.</p>
+        <a class="btn btn-main" href="host.html"><span class="ja">募集要項を見る</span><span class="en">See the details</span></a>
+    </div>
   </div>
 </section>
 
 <!-- ───────── JOIN ───────── -->
 <section class="join" id="join">
   <img class="join-bg" src="assets/photo/fuji-dusk.jpg" alt="" loading="lazy" width="1092" height="819">
-  <div class="wrap join-in">
-    <h2 class="join-title">Feel Japan.<br><em>Fuel your world.</em></h2>
-    <p class="join-lede ja">参加を希望するスタンフォード生の方、ホストファミリーや協賛をご検討の方は、お気軽にご連絡ください。</p>
-    <p class="join-lede en">Stanford students who would like to join, and anyone considering hosting or sponsoring, are welcome to get in touch.</p>
-    <div class="hero-cta">
-      <a class="btn btn-gold" href="https://docs.google.com/forms/d/e/1FAIpQLSejP68utAgpmk7gJYnENQ5VOfosGsmljGRcy1swZWeQ5H6JQA/viewform" target="_blank" rel="noopener"><span class="ja">応募フォームを開く</span><span class="en">Open the application form</span></a>
-      <a class="btn btn-ghost" href="mailto:skip.keio@gmail.com">skip.keio@gmail.com</a>
+  <div class="wrap">
+    <h2 class="hero-title"><span>Feel Japan.</span> <span>Fuel your world.</span></h2>
+    <p class="lede ja">参加を希望するスタンフォード生の方、ホストファミリーや協賛をご検討の方は、お気軽にご連絡ください。</p>
+        <p class="lede en">Stanford students who would like to join, and anyone considering hosting or sponsoring, are welcome to get in touch.</p>
+    <div class="cta">
+      <a class="btn btn-main" href="https://docs.google.com/forms/d/e/1FAIpQLSejP68utAgpmk7gJYnENQ5VOfosGsmljGRcy1swZWeQ5H6JQA/viewform" target="_blank" rel="noopener"><span class="ja">応募フォームを開く</span><span class="en">Open the application form</span></a>
+      <a class="btn btn-sub" href="mailto:skip.keio@gmail.com">skip.keio@gmail.com</a>
     </div>
   </div>
 </section>
@@ -310,6 +337,8 @@
 
 <script src="js/chrome.js"></script>
 <script src="js/stitch.js"></script>
+<script src="js/patch.js"></script>
+<script src="js/film.js"></script>
 <script src="js/members.js"></script>
 <script src="js/main.js"></script>
 </body>

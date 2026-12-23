@@ -15,44 +15,42 @@
     <path fill="#e0ad43" d="M306 82.500 438 88l-132 5.500Z"/><circle fill="#e0ad43" cx="306" cy="88" r="10.500"/>
   </svg>`;
 
-  const SECTIONS = [
-    [`${home}#philosophy`, '理念', 'Philosophy'],
-    [`${home}#about`, 'SKIPとは', 'What is SKIP'],
-    [`${home}#history`, '歴史', 'History'],
-    [`${home}#wa`, 'SKIP 2026', 'SKIP 2026'],
-    [`${home}#days`, 'スケジュール', 'Schedule'],
-    [`${home}#fee`, '参加費', 'Fee'],
-    [`${home}#moments`, 'SKIP 2025', 'SKIP 2025'],
-  ];
-  const PAGES = [
-    ['host.html', 'ホストファミリー募集', 'Host families', 'host'],
-    ['team.html', 'メンバー紹介', 'Meet the team', 'team'],
-    [`${home}#join`, 'お問い合わせ', 'Contact', ''],
+  // menu tiles, in page order: link, 日本語, English, cloth colour, page key
+  const TILES = [
+    [`${home}#philosophy`, '理念', 'Philosophy', 'gold'],
+    [`${home}#about`, 'SKIPとは', 'What is SKIP', 'cream'],
+    [`${home}#moments`, 'SKIP 2025', 'SKIP 2025', 'red'],
+    [`${home}#wa`, 'SKIP 2026', 'SKIP 2026', 'blue'],
+    [`${home}#days`, 'スケジュール', 'Schedule', 'sky'],
+    [`${home}#fee`, '参加費', 'Fee', 'gold'],
+    [`${home}#history`, '歴史', 'History', 'cream'],
+    ['team.html', 'メンバー紹介', 'Meet the team', 'pink', 'team'],
+    ['host.html', 'ホストファミリー<wbr>募集', 'Host families', 'green', 'host'],
+    [`${home}#join`, 'お問い合わせ', 'Contact', 'red'],
   ];
 
   const header = document.createElement('header');
   header.className = 'nav';
   header.id = 'nav';
   header.innerHTML = `
-    <div class="nav-in">
-      <a class="brand" href="${home || '#top'}" aria-label="SKIP — Stanford × Keio">
-        <span class="brand-word">S<i>K</i>IP</span>${MARK}
-      </a>
-      <nav class="nav-links" aria-label="Main">
-        <a href="${home}#about">${t('SKIPとは', 'About')}</a>
-        <a href="${home}#history">${t('歴史', 'History')}</a>
-        <a href="${home}#wa">SKIP 2026</a>
-        <a href="host.html"${page === 'host' ? ' class="is-here"' : ''}>${t('ホストファミリー', 'Host families')}</a>
-        <a href="team.html"${page === 'team' ? ' class="is-here"' : ''}>${t('メンバー', 'Team')}</a>
-      </nav>
-      <div class="nav-end">
-        <button class="lang" id="lang" type="button" aria-label="Switch language / 言語を切り替える">
-          <span data-l="ja">日本語</span><span data-l="en">EN</span>
-        </button>
-        <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
-          <span></span><span></span>
-        </button>
-      </div>
+    <a class="brand" href="${home || '#top'}" aria-label="SKIP — Stanford × Keio">
+      <span class="brand-word">S<i>K</i>IP</span>${MARK}
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="${home}#about">${t('SKIPとは', 'About')}</a>
+      <a href="${home}#wa">SKIP 2026</a>
+      <a href="${home}#history">${t('歴史', 'History')}</a>
+      <a href="team.html"${page === 'team' ? ' class="is-here" aria-current="page"' : ''}>${t('メンバー', 'Team')}</a>
+      <a href="host.html"${page === 'host' ? ' class="is-here" aria-current="page"' : ''}>${t('ホストファミリー', 'Host families')}</a>
+    </nav>
+    <div class="nav-end">
+      <button class="lang" id="lang" type="button" aria-label="Switch language / 言語を切り替える">
+        <span data-l="ja">日本語</span><span data-l="en">EN</span>
+      </button>
+      <a class="nav-contact" href="${home}#join">${t('お問い合わせ', 'Contact')}</a>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+        <span></span><span></span>
+      </button>
     </div>`;
 
   const menu = document.createElement('div');
@@ -60,20 +58,11 @@
   menu.id = 'menu';
   menu.hidden = true;
   menu.innerHTML = `
-    <div class="menu-in">
-      <div class="menu-col">
-        <p class="menu-label">${t('プログラム', 'The program')}</p>
-        <ul>${SECTIONS.map((s) => `<li><a href="${s[0]}">${t(s[1], s[2])}</a></li>`).join('')}</ul>
-      </div>
-      <div class="menu-col">
-        <p class="menu-label">${t('ページ', 'Pages')}</p>
-        <ul class="menu-big">${PAGES.map((s) => `<li><a href="${s[0]}"${s[3] === page ? ' aria-current="page"' : ''}>${t(s[1], s[2])}</a></li>`).join('')}</ul>
-        <p class="menu-foot"><a href="mailto:skip.keio@gmail.com">skip.keio@gmail.com</a> · <a href="https://www.instagram.com/skip.keio/" target="_blank" rel="noopener">Instagram</a></p>
-      </div>
-    </div>`;
+    <ul class="menu-quilt">${TILES.map((s, i) => `<li style="--i:${i}"><a class="field f-${s[3]}" href="${s[0]}"${s[4] === page ? ' aria-current="page"' : ''}>${t(s[1], s[2])}</a></li>`).join('')}</ul>
+    <p class="menu-foot"><a href="mailto:skip.keio@gmail.com">skip.keio@gmail.com</a><a href="https://www.instagram.com/skip.keio/" target="_blank" rel="noopener">Instagram</a></p>`;
 
   const footer = document.createElement('footer');
-  footer.className = 'foot';
+  footer.className = 'foot field f-navy';
   footer.innerHTML = `
     <div class="wrap foot-in">
       <div>
@@ -84,7 +73,7 @@
       <div>
         <h3>${t('ページ', 'Pages')}</h3>
         <a href="${home || '#top'}">${t('ホーム', 'Home')}</a>
-        <a href="host.html">${t('ホストファミリー募集', 'Host families')}</a>
+        <a href="host.html">${t('ホストファミリー<wbr>募集', 'Host families')}</a>
         <a href="team.html">${t('メンバー紹介', 'Meet the team')}</a>
       </div>
       <div>
@@ -126,12 +115,35 @@
       requestAnimationFrame(() => requestAnimationFrame(() => menu.classList.add('on')));
     } else {
       menu.classList.remove('on');
-      closing = setTimeout(() => { menu.hidden = true; }, 260);
+      closing = setTimeout(() => { menu.hidden = true; }, 320);
     }
   }
   burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
-  menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  for (const box of [menu, header]) box.addEventListener('click', (e) => { if (e.target.closest('a') && document.body.classList.contains('menu-open')) setMenu(false); });
   document.addEventListener('keydown', (e) => {
+    if (e.key === 'Tab' && document.body.classList.contains('menu-open')) {
+      const stops = [...header.querySelectorAll('a, button'), ...menu.querySelectorAll('a')].filter((n) => n.offsetParent);
+      const first = stops[0], last = stops[stops.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
     if (e.key === 'Escape' && burger.getAttribute('aria-expanded') === 'true') { setMenu(false); burger.focus(); }
   });
+
+  /* things that arrive as you scroll to them, once */
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.SKIP_REVEAL = function (nodes) {
+    nodes = [...nodes];
+    if (reduced || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver((es) => {
+      es.filter((e) => e.isIntersecting).forEach((e, i) => {
+        io.unobserve(e.target);
+        e.target.style.setProperty('--d', `${Math.min(i, 6) * 70}ms`);
+        e.target.classList.add('in');
+        setTimeout(() => { e.target.classList.remove('rv', 'in'); e.target.style.removeProperty('--d'); }, 1300);
+      });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    nodes.forEach((n) => { n.classList.add('rv'); io.observe(n); });
+  };
+  document.addEventListener('DOMContentLoaded', () => window.SKIP_REVEAL(document.querySelectorAll('[data-rv]')));
 })();

@@ -81,14 +81,8 @@
     }
 
     /* ---------- cloth ---------- */
-    drawCloth() {
-      const { ctx, dpr } = this;
-      const W = this.base.width, H = this.base.height;
-      const cloth = this.opts.cloth;
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.fillStyle = cloth.base;
-      ctx.fillRect(0, 0, W, H);
-
+    /** one repeat of the woven cloth, as a see-through canvas tile */
+    static weave(cloth, dpr) {
       const pitch = Math.round(3 * dpr);
       const T = pitch * 64;
       const tile = document.createElement('canvas');
@@ -114,12 +108,23 @@
           }
         }
       }
-      ctx.fillStyle = ctx.createPattern(tile, 'repeat');
+      return tile;
+    }
+
+    drawCloth() {
+      const { ctx, dpr } = this;
+      const W = this.base.width, H = this.base.height;
+      const cloth = this.opts.cloth;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      if (!cloth) { ctx.clearRect(0, 0, W, H); return; } // thread only, no cloth behind it
+      ctx.fillStyle = cloth.base;
+      ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = ctx.createPattern(Stitcher.weave(cloth, dpr), 'repeat');
       ctx.fillRect(0, 0, W, H);
 
       if (this.opts.vignette) {
         const g = ctx.createRadialGradient(W * 0.5, H * 0.38, 0, W * 0.5, H * 0.45, Math.max(W, H) * 0.75);
-        g.addColorStop(0, `rgba(${light},${cloth.glow == null ? 0.07 : cloth.glow})`);
+        g.addColorStop(0, `rgba(${cloth.light || '255,255,255'},${cloth.glow == null ? 0.07 : cloth.glow})`);
         g.addColorStop(0.45, 'rgba(0,0,0,0)');
         g.addColorStop(1, `rgba(0,0,0,${cloth.edge == null ? 0.5 : cloth.edge})`);
         ctx.fillStyle = g;
