@@ -16,7 +16,7 @@
   </svg>`;
 
   // menu tiles, in page order: link, 日本語, English, cloth colour, page key
-  // The seven colours run in a fixed order, so tiles that touch never match in either layout (5 or 2 columns).
+  // The seven colours run in a fixed order, so tiles that touch never match side by side, above or diagonally.
   const TILES = [
     [`${home}#philosophy`, '理念', 'Philosophy', 'gold'],
     [`${home}#about`, 'SKIPとは', 'What is SKIP', 'green'],
@@ -59,8 +59,8 @@
   menu.id = 'menu';
   menu.hidden = true;
   menu.innerHTML = `
-    <ul class="menu-quilt">${TILES.map((s, i) => `<li style="--i:${i}"><a class="field f-${s[3]}" href="${s[0]}"${s[4] === page ? ' aria-current="page"' : ''}>${t(s[1], s[2])}</a></li>`).join('')}</ul>
-    <p class="menu-foot"><a href="mailto:skip.keio@gmail.com">skip.keio@gmail.com</a><a href="https://www.instagram.com/skip.keio/" target="_blank" rel="noopener">Instagram</a></p>`;
+    <div class="menu-panel"><ul class="menu-quilt">${TILES.map((s, i) => `<li style="--i:${i}"><a class="field f-${s[3]}" href="${s[0]}"${s[4] === page ? ' aria-current="page"' : ''}>${t(s[1], s[2])}</a></li>`).join('')}</ul>
+    <p class="menu-foot"><a href="mailto:skip.keio@gmail.com">skip.keio@gmail.com</a><a href="https://www.instagram.com/skip.keio/" target="_blank" rel="noopener">Instagram</a></p></div>`;
 
   const footer = document.createElement('footer');
   footer.className = 'foot field f-navy';
@@ -124,6 +124,7 @@
   burger.addEventListener('blur', () => burger.classList.remove('by-pointer'));
   burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
   for (const box of [menu, header]) box.addEventListener('click', (e) => { if (e.target.closest('a') && document.body.classList.contains('menu-open')) setMenu(false); });
+  menu.addEventListener('click', (e) => { if (e.target === menu) setMenu(false); }); // a click outside the panel
   document.addEventListener('keydown', (e) => {
     if (['Tab', 'Enter', ' ', 'Escape'].includes(e.key)) burger.classList.remove('by-pointer');
     if (e.key === 'Tab' && document.body.classList.contains('menu-open')) {
