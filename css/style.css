@@ -374,6 +374,8 @@ html[data-lang="en"] .member h2 { letter-spacing: -.01em; }
 #filterTag { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.5; }
 .filter-in button { flex: none; background: #fff; color: var(--navy); font-weight: 700; border-radius: 99px; padding: 12px 18px; white-space: nowrap; }
 
+.restitch { white-space: nowrap; flex-shrink: 0; }
+
 /* ── privacy ── */
 .policy { padding-block: clamp(60px, 7vw, 100px) clamp(80px, 10vw, 140px); }
 .policy section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 12px clamp(28px, 5vw, 70px); padding-block: 34px; border-top: 2px dashed #c9cfde; }

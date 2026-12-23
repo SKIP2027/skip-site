@@ -64,7 +64,7 @@
     ['Sep 5 · Sat', 'Host Family Day', 'ホスト<wbr>ファミリー<wbr>デイ', 'A free day with your host family.', 'ホストファミリーと自由に過ごします。', 'host'],
     ['Sep 6 · Sun', 'Host Family Day', 'ホスト<wbr>ファミリー<wbr>デイ', 'A second day with your host family.', 'ホストファミリーと過ごす2日目。', 'host'],
     ['Sep 7 · Mon', 'Company Visit', '企業訪問', 'A visit to a major Japanese corporation.', '日本の企業を訪問します。', 'comp'],
-    ['Sep 8 · Tue', 'Food Culture', '食文化', 'A second day on food culture.', '食をテーマにした2日目です。', 'food'],
+    ['Sep 8 · Tue', 'Food Culture', '食文化', 'A second day on food culture.', '食をテーマにした一日、2回目です。', 'food'],
     ['Sep 9 · Wed', 'Company Visit', '企業訪問', 'A second company visit.', '2回目の企業訪問です。', 'comp'],
     ['Sep 10 · Thu', 'Hayama Day', '葉山 1日目', 'A temple visit with meditation and a talk with the head priest, then the beach.', 'お寺での瞑想や住職のお話、ビーチでのアクティビティ。', 'sea'],
     ['Sep 11 · Fri', 'Hayama Day', '葉山 2日目', 'A scavenger hunt at Shonan International Village, crafts with local children, Morito Shrine.', '湘南国際村でのスカベンジャー<wbr>ハント、森戸神社の参拝など。', 'sea'],
