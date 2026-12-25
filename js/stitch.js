@@ -242,7 +242,8 @@
       return this.run(stitches, { duration, instant, keep, needle });
     }
 
-    run(stitches, { duration = 1000, instant = false, keep = true, needle = true } = {}) {
+    /** start: how much is already sewn, 0–1 (to carry on after a resize) */
+    run(stitches, { duration = 1000, instant = false, keep = true, needle = true, start = 0 } = {}) {
       return new Promise((resolve) => {
         if (instant || this.reduced || !stitches.length) {
           for (const s of stitches) this.drawStitch(this.ctx, s);
@@ -250,7 +251,7 @@
           resolve();
           return;
         }
-        this.jobs.push({ stitches, i: 0, t0: performance.now(), duration, keep, needle, resolve });
+        this.jobs.push({ stitches, i: 0, spent: start * duration, last: 0, duration, keep, needle, resolve });
         if (!this.raf) this.raf = requestAnimationFrame(this._tick);
       });
     }
@@ -259,7 +260,10 @@
       this.raf = 0;
       let lead = null;
       for (const job of this.jobs) {
-        const p = clamp((now - job.t0) / job.duration, 0, 1);
+        // a busy moment slows the needle down; it never skips stitches
+        if (job.last) job.spent += Math.min(now - job.last, 100);
+        job.last = now;
+        const p = clamp(job.spent / job.duration, 0, 1);
         // gentle ease so the first stitches are readable and the last ones settle
         const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
         const target = Math.round(e * job.stitches.length);

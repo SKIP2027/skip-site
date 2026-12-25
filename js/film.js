@@ -1,5 +1,5 @@
 /* SKIP — the opening film.
-   It opens on the finished logo, so nobody who scrolls straight away misses it. Then the five pieces
+   It opens by sewing just the logo, quickly, so nobody who scrolls straight away misses it. Then the five pieces
    of cloth from the logo (red, green, blue, gold, cream) change shape and place:
    a letter → a paper plane → two circles meeting → Mt. Fuji → a home → the pen nib,
    and then S K I P is sewn beside the nib, thread by thread.
@@ -132,7 +132,7 @@
   }
 
   /* ───── the lettering, in the order you would write it ───── */
-  function lettering() {
+  function lettering(plain) { // plain: the logo alone (S K I P and the nib), without the small line
     const { ox, oy, k } = logoBox;
     const sp = clamp(k * 2.5, 1.15, 2.7), maxLen = clamp(k * 16, 8, 16);
     const at = (fn) => (c) => { c.save(); c.translate(ox, oy); c.scale(k, k); fn(c); c.restore(); };
@@ -140,25 +140,42 @@
     const font = 'italic 700 168px "Times New Roman", Times, "Noto Serif", serif';
     const probe = document.createElement('canvas').getContext('2d');
     probe.font = font;
+    const base = plain ? 156 : 122; // alone, the letters sit level with the nib
     let x = 30;
     const out = [];
     'SKIP'.split('').forEach((ch, i) => {
       const adv = probe.measureText(ch).width, lx = x;
       out.push(...letters.plan({
-        paint: at((c) => { c.font = font; c.textBaseline = 'alphabetic'; c.fillText(ch, lx, 122); }),
-        box: box(lx - 14, 0, adv + 44, 132), angle: -28, color: ch === 'K' ? '#b3283a' : C.cream, sp, maxLen, seed: 11 + i,
+        paint: at((c) => { c.font = font; c.textBaseline = 'alphabetic'; c.fillText(ch, lx, base); }),
+        box: box(lx - 14, base - 122, adv + 44, 132), angle: -28, color: ch === 'K' ? '#b3283a' : C.cream, sp, maxLen, seed: 11 + i,
       }));
       x += adv - 3;
     });
+    const across = (list) => list.map((s) => [Math.floor((s[0] + s[2]) / (8 * dpr)), (s[1] + s[3]) / 2, s]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((e) => e[2]);
+    if (plain) {
+      const nib = ['blue', 'green', 'red'].flatMap((name, i) => {
+        const p = NIB[name][0], xs = p.map((q) => q[0]), ys = p.map((q) => q[1]);
+        const x0 = Math.min(...xs), y0 = Math.min(...ys);
+        return letters.plan({
+          paint: at((c) => { c.beginPath(); p.forEach((q) => c.lineTo(432 + q[0], 12 + q[1])); c.fill(); }),
+          box: box(432 + x0, 12 + y0, Math.max(...xs) - x0, Math.max(...ys) - y0), angle: NIB[name][1], color: C[name], sp, maxLen, seed: 41 + i,
+        });
+      });
+      const g = NIB.gold[0];
+      return out.concat(across(nib), letters.plan({
+        paint: at((c) => { c.beginPath(); g.forEach((q) => c.lineTo(432 + q[0], 12 + q[1])); c.fill(); }),
+        box: box(727, 88, 145, 24), angle: 0, color: C.gold, sp: sp * 0.7, maxLen, seed: 47,
+      }));
+    }
     const sub = (px) => `500 ${px}px "Helvetica Neue", Helvetica, Arial, sans-serif`;
     probe.font = sub(43);
     if ('letterSpacing' in probe) probe.letterSpacing = '1.5px';
     const label = 'STANFORD × KEIO';
     const px = 43 * Math.min(1, 424 / probe.measureText(label).width);
-    out.push(...letters.plan({
+    out.push(...across(letters.plan({
       paint: at((c) => { c.font = sub(px); if ('letterSpacing' in c) c.letterSpacing = '1.5px'; c.textBaseline = 'alphabetic'; c.fillText(label, 30, 192); }),
       box: box(24, 152, 444, 48), angle: 68, color: C.cream, sp: Math.max(1, sp * 0.6), maxLen: 60, fat: 1.12, seed: 31,
-    }).map((s) => [Math.floor((s[0] + s[2]) / (8 * dpr)), (s[1] + s[3]) / 2, s]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((e) => e[2]));
+    })));
     return out;
   }
 
@@ -196,7 +213,7 @@
 
   /* ───── playing ───── */
   const MORPH = 950, HOLD = 850, REST = 7000, SEW = 3000;
-  const INTRO_SEW = 800, INTRO_HOLD = 1900; // the logo at the very start: sewn fast, shown briefly
+  const INTRO_SEW = 1200, INTRO_HOLD = 600; // the logo at the very start: sewn quickly, then a short look
   const LAST = SCENES.length; // index of the logo scene
   let at = 0, from = null, t0 = 0, raf = 0, sewn = false, visible = true, paused = false, still = 0, intro = false;
   const pauseBtn = document.getElementById('filmPause');
@@ -210,37 +227,38 @@
     mood(scenes[at]);
     if (!scenes[at].logo) letters.base.style.opacity = 0;
   }
-  function sewLetters(instant, duration = SEW) {
+  function sewLetters(instant, start = 0) {
     sewn = true;
     letters.clear();
     letters.base.style.opacity = 1;
-    return letters.run(lettering(), { duration, instant });
+    return letters.run(lettering(intro), { duration: intro ? INTRO_SEW : SEW, instant, start });
   }
   function tick(now) {
     raf = 0;
     if (!visible || paused) { still = still || now; return; }
     if (still) { t0 += now - still; still = 0; }
+    if (intro && letters.jobs.length) t0 = now - MORPH; // the short look starts once the logo is finished
     const dt = now - t0, sc = scenes[at];
     const t = clamp(dt / MORPH);
     if (sc.logo && t >= 1 && !sewn) { draw(sc, sc, 1, now); sewLetters(false); }
     if (!(sc.logo && t >= 1)) draw(from, sc, t, now);
-    if (dt > MORPH + (intro ? INTRO_SEW + INTRO_HOLD : sc.logo ? SEW + REST : HOLD)) go((at + 1) % scenes.length, now);
+    if (dt > MORPH + (intro ? INTRO_HOLD : sc.logo ? SEW + REST : HOLD)) go((at + 1) % scenes.length, now);
     raf = requestAnimationFrame(tick);
   }
   const wake = () => { if (from && !raf && !reduced) raf = requestAnimationFrame(tick); };
 
-  function showLogo(instant, duration) { // straight to the logo
-    intro = false;
+  function showLogo(instant, first = false) { // straight to the logo
+    intro = first;
     at = LAST; from = scenes[LAST]; mood(scenes[LAST]);
-    draw(scenes[LAST], scenes[LAST], 1, 0);
-    sewLetters(instant, duration);
+    if (intro) ctx.clearRect(0, 0, canvas.width, canvas.height); // the nib is sewn too
+    else draw(scenes[LAST], scenes[LAST], 1, 0);
+    sewLetters(instant);
     t0 = performance.now() - MORPH; still = 0;
   }
   function start() {
     layout();
     if (reduced) { showLogo(true); return; }
-    showLogo(false, INTRO_SEW);
-    intro = true;
+    showLogo(false, true);
     wake();
   }
 
@@ -269,10 +287,11 @@
 
   function relayout() {
     if (!from) return;
+    const job = letters.jobs[0], sewnSoFar = job ? job.spent / job.duration : 1;
     layout();
     letters.measure(); garden.measure(); garden.redrawExtras();
     from = scenes[at];
-    if (scenes[at].logo && (sewn || reduced)) { draw(from, from, 1, 0); sewLetters(true); }
+    if (scenes[at].logo && (sewn || reduced)) { if (!intro) draw(from, from, 1, 0); sewLetters(sewnSoFar >= 1, sewnSoFar); }
     else draw(from, from, 1, 0);
   }
   let rz = 0;

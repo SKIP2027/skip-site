@@ -34,5 +34,5 @@ python3 -m http.server 4173
 
 - **色の布**：`class="field f-red"` のように書くと、織り目のある布になります（`f-gold` `f-cream` `f-sky` `f-pink` `f-red` `f-green` `f-blue` `f-navy`）。
 - **刺繍の模様**：`<span class="patch" data-patch="shippo" data-c="blue"></span>`。模様の種類と色は `js/patch.js` にあります。
-- **トップの映像**：`js/film.js`。最初に SKIP のロゴをすぐ見せ、そのあと手紙、紙飛行機、重なる輪、富士山、家、ペン先の順に布が形を変え、最後に SKIP のロゴを縫います。場面は `SCENES` にあります。
+- **トップの映像**：`js/film.js`。最初に SKIP のロゴだけを手早く縫い、そのあと手紙、紙飛行機、重なる輪、富士山、家、ペン先の順に布が形を変え、最後に SKIP のロゴを縫います。場面は `SCENES` にあります。
 - **縫い目の描画**：`js/stitch.js` が、文字や形をサテンステッチの列に変換して canvas に一針ずつ描きます。
