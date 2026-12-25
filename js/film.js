@@ -1,5 +1,6 @@
 /* SKIP — the opening film.
-   Five pieces of cloth from the logo (red, green, blue, gold, cream) change shape and place:
+   It opens on the finished logo, so nobody who scrolls straight away misses it. Then the five pieces
+   of cloth from the logo (red, green, blue, gold, cream) change shape and place:
    a letter → a paper plane → two circles meeting → Mt. Fuji → a home → the pen nib,
    and then S K I P is sewn beside the nib, thread by thread.
    Each scene lists five outlines in a 640 × 340 box centred on 0,0. */
@@ -195,8 +196,9 @@
 
   /* ───── playing ───── */
   const MORPH = 950, HOLD = 850, REST = 7000, SEW = 3000;
+  const INTRO_SEW = 800, INTRO_HOLD = 1900; // the logo at the very start: sewn fast, shown briefly
   const LAST = SCENES.length; // index of the logo scene
-  let at = 0, from = null, t0 = 0, raf = 0, sewn = false, visible = true, paused = false, still = 0;
+  let at = 0, from = null, t0 = 0, raf = 0, sewn = false, visible = true, paused = false, still = 0, intro = false;
   const pauseBtn = document.getElementById('filmPause');
 
   function mood(sc) {
@@ -204,15 +206,15 @@
     hero.classList.toggle('on-dark', !!sc.logo);
   }
   function go(i, now) {
-    from = scenes[at]; at = i; t0 = now; sewn = false;
+    from = scenes[at]; at = i; t0 = now; sewn = false; intro = false;
     mood(scenes[at]);
     if (!scenes[at].logo) letters.base.style.opacity = 0;
   }
-  function sewLetters(instant) {
+  function sewLetters(instant, duration = SEW) {
     sewn = true;
     letters.clear();
     letters.base.style.opacity = 1;
-    return letters.run(lettering(), { duration: SEW, instant });
+    return letters.run(lettering(), { duration, instant });
   }
   function tick(now) {
     raf = 0;
@@ -222,25 +224,23 @@
     const t = clamp(dt / MORPH);
     if (sc.logo && t >= 1 && !sewn) { draw(sc, sc, 1, now); sewLetters(false); }
     if (!(sc.logo && t >= 1)) draw(from, sc, t, now);
-    if (dt > MORPH + (sc.logo ? SEW + REST : HOLD)) go((at + 1) % scenes.length, now);
+    if (dt > MORPH + (intro ? INTRO_SEW + INTRO_HOLD : sc.logo ? SEW + REST : HOLD)) go((at + 1) % scenes.length, now);
     raf = requestAnimationFrame(tick);
   }
   const wake = () => { if (from && !raf && !reduced) raf = requestAnimationFrame(tick); };
 
-  function showLogo(instant) { // straight to the logo
+  function showLogo(instant, duration) { // straight to the logo
+    intro = false;
     at = LAST; from = scenes[LAST]; mood(scenes[LAST]);
     draw(scenes[LAST], scenes[LAST], 1, 0);
-    sewLetters(instant);
+    sewLetters(instant, duration);
     t0 = performance.now() - MORPH; still = 0;
   }
   function start() {
     layout();
     if (reduced) { showLogo(true); return; }
-    // the first scene grows out of the middle of the stage
-    const first = scenes[0];
-    from = { z: first.z, s: Object.fromEntries(ORDER.map((c) => [c, { a: first.s[c].a - 40, p: first.s[c].p.map(([x, y]) => [W / 2 + (x - W / 2) * 0.02, H * 0.3 + (y - H * 0.3) * 0.02]) }])) };
-    at = 0; t0 = performance.now();
-    mood(first);
+    showLogo(false, INTRO_SEW);
+    intro = true;
     wake();
   }
 
@@ -282,6 +282,9 @@
   });
   window.addEventListener('skip:lang', () => requestAnimationFrame(relayout));
 
-  const fonts = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-  Promise.race([fonts, new Promise((r) => setTimeout(r, 1200))]).then(() => { letters.measure(); garden.measure(); start(); });
+  // start at once; if the web fonts then move the title, fit the film to the new space
+  const space = () => `${hero.querySelector('.hero-tools').offsetHeight}/${hero.querySelector('.hero-copy').offsetTop}`;
+  letters.measure(); garden.measure(); start();
+  const before = space();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (space() !== before) relayout(); });
 })();

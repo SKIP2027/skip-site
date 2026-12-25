@@ -126,7 +126,7 @@ html[data-lang="ja"] .lang [data-l="ja"], html[data-lang="en"] .lang [data-l="en
 .menu-foot { display: flex; flex-wrap: wrap; gap: 6px 24px; padding: 14px 18px; font: 500 14px/1.6 var(--latin); }
 
 /* ── hero ── */
-.hero { --weave-o: .42; --bg: var(--hero-bg, #c3d6f0); height: calc(100svh - var(--nav-h)); min-height: 620px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; transition: background-color .9s, color .9s; }
+.hero { --weave-o: .42; --bg: var(--hero-bg, #0c1430); height: calc(100svh - var(--nav-h)); min-height: 620px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; transition: background-color .9s, color .9s; }
 .hero.on-dark { --weave-o: 1; --fg: #f7f1e4; }
 .hero-cloth { position: absolute; inset: 0; cursor: crosshair; }
 .hero-cloth canvas { transition: opacity .5s; }
