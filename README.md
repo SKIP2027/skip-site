@@ -14,7 +14,7 @@ python3 -m http.server 4173
 
 | ファイル | 内容 |
 | --- | --- |
-| `index.html` | トップ（理念 → SKIPとは → 昨年の様子 → 今年のテーマ・スケジュール・参加費 → 歴史 → 参加者の声 → メンバー → ホストファミリー） |
+| `index.html` | トップ（写真カード → 理念 → SKIPとは → 昨年の様子 → 今年のテーマ・スケジュール・参加費 → 歴史 → 参加者の声 → メンバー → ホストファミリー） |
 | `host.html` | ホストファミリー募集 |
 | `team.html` | メンバー紹介 |
 | `privacy.html` | プライバシーポリシー |
@@ -26,6 +26,14 @@ python3 -m http.server 4173
 - **参加したスタンフォード生の累計**：`js/main.js` の `WELCOMED`。`total` に人数を入れるとトップに表示されます（`null` の間は出ません）。
 - **スケジュール（14日間）**：`js/main.js` の `DAYS`。
 - **年度の切り替え（例：2027）**：`index.html` と `host.html` の日付・テーマ・参加費・フォームのリンク、`js/main.js` の `DAYS` と `KANJI`（テーマの刺繍）を書き換えます。
+- **写真の入れ替え**：同じファイル名で上書きすると、そのまま切り替わります。写っている内容が変わるので、`index.html` の `alt`（写真の説明文）も直します。
+
+| 場所 | ファイル（`assets/photo/`） | 形 |
+| --- | --- | --- |
+| トップの写真カード（SKIPを知る） | `card/theme.jpg` `card/schedule.jpg` `card/program.jpg` `card/history.jpg` `card/team.jpg` `card/host.jpg` | 横長 4:3（880×660） |
+| SKIPとは の2枚 | `y25-2.jpg` `y25-7.jpg` | 横長 4:3 |
+| プログラムの様子の6枚 | `home-2.jpg` `y25-6.jpg` `y25-3.jpg` `y25-8.jpg` `y25-5.jpg`（横長）、`home-1.jpg`（縦長） | 端は少し切れます |
+| ホストファミリー（トップと `host.html`） | `beach.jpg` | 横長。中央が丸く切り抜かれます |
 - 文章は日本語（`class="ja"`）と英語（`class="en"`）を並べて書いています。
 
 ## デザイン（`design/patchwork` 案）
